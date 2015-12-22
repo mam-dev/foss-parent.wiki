@@ -4,7 +4,6 @@ Releasing an artifact to the Maven Central Repository there is a process that in
 Depending whether you want to create your own repository or use an existing one from 1&1, you can search on the Internet for the entire process or you can use some things that were already implemented inside the company.
 All the projects can be also found in  github at https://github.com/1and1 
 
-
 ## Steps for creating a release
 
 ### 1.	Create a Sonatype User
