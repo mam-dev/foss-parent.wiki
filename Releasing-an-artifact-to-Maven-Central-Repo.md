@@ -40,13 +40,14 @@ https://github.com/1and1/foss-parent
         </server>
       </servers>
     </settings>
-### 7. Run mvn release:prepare
+### 8. Run mvn release:prepare
 In order to prepare your release, synchronize it with the github project you will need to run **mvn release:prepare**
 Add **-Dresume=false** to start a fresh release and not resume an old one.
-### 8. Run mvn release:perform
+### 9. Run mvn release:perform
 After preparing your release, you need to effectively upload it. This is done using this command. If the process success, your artifacts will be uploaded to Nexus Staging repository
-### 9.	Find your Release on the Nexus staging repository
+### 10.	Find your Release on the Nexus staging repository
 Go to Sonatype Nexus repository (https://oss.sonatype.org/#welcome), find your artifact, close it, test it, and after that release it to the Central Repository.
+Close and release staging repository: https://oss.sonatype.org/index.html#stagingRepositories
  
 ## Usefull resources
 * http://www.sonatype.org/nexus/2015/06/02/how-to-publish-software-artifacts-to-maven-central/ - Steps for publishing an artifact to Maven Repository
