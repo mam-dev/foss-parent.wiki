@@ -25,9 +25,27 @@ You can find the header at: https://github.com/1and1/foss-configs/tree/master/sr
 In license-header.txt
 ### 6.	Use as parent pom in your pom.xml file the foss-parent pom from:
 https://github.com/1and1/foss-parent
-Read the Readme from https://github.com/1and1/foss-parent in order to prepare your release
-At this link you will also find several information about how to make a release.
-### 7.	Find your Release on the Nexus staging repository
+### 7. Go into your .m2 settings.xml and add the servers for releasing to Nexus:
+    <settings>
+      <servers>
+        <server>
+          <id>sonatype-nexus-snapshots</id>
+          <username>sonatype-user</username>
+          <password>sonatype-pwd</password>
+        </server>
+        <server>
+          <id>sonatype-nexus-staging</id>
+          <username>sonatype-user</username>
+          <password>sonatype-pwd</password>
+        </server>
+      </servers>
+    </settings>
+### 7. Run mvn release:prepare
+In order to prepare your release, synchronize it with the github project you will need to run **mvn release:prepare**
+Add **-Dresume=false** to start a fresh release and not resume an old one.
+### 8. Run mvn release:perform
+After preparing your release, you need to effectively upload it. This is done using this command. If the process success, your artifacts will be uploaded to Nexus Staging repository
+### 9.	Find your Release on the Nexus staging repository
 Go to Sonatype Nexus repository (https://oss.sonatype.org/#welcome), find your artifact, close it, test it, and after that release it to the Central Repository.
  
 ## Usefull resources
